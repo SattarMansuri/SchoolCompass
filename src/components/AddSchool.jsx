@@ -151,7 +151,7 @@ const AddSchool = () => {
               type="text"
               placeholder="Please Enter Contact Number"
               className={`w-full border-[1px] rounded-md h-10 px-2 font-Poppins text-lg ${
-                errors.number ? "border-red-600" : "border-gray-300"
+                errors.contact ? "border-red-600" : "border-gray-300"
               }`}
               {...register("contact", {
                 required: "Contact Number is required",
@@ -162,8 +162,8 @@ const AddSchool = () => {
                 },
               })}
             />
-            {errors.number && (
-              <p className="text-sm text-red-600 font-Poppins">{errors.number.message}</p>
+            {errors.contact && (
+              <p className="text-sm text-red-600 font-Poppins">{errors.contact.message}</p>
             )}
           </div>
         </div>

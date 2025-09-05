@@ -41,15 +41,22 @@ export async function POST(request) {
 
       const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
       if (!allowedTypes.includes(imageFile.type)) {
-        return NextResponse.json({ error: "Invalid file type. Only JPG/PNG allowed." }, { status: 400 });
+        return NextResponse.json(
+          { error: "Invalid file type. Only JPG/PNG allowed." },
+          { status: 400 }
+        );
       }
 
       const MAX_SIZE = 5 * 1024 * 1024;
       if (imageFile.size > MAX_SIZE) {
-        return NextResponse.json({ error: "File size exceeds 5MB." }, { status: 400 });
+        return NextResponse.json(
+          { error: "File size exceeds 5MB." },
+          { status: 400 }
+        );
       }
 
-      const uploadDir = path.join(process.cwd(), "public", "schoolImages");
+      // TEMP folder path (writable in deployment)
+      const uploadDir = path.join("/tmp", "schoolImages");
       await fs.promises.mkdir(uploadDir, { recursive: true });
 
       const fileExt = path.extname(imageFile.name) || ".jpg";
@@ -58,9 +65,10 @@ export async function POST(request) {
 
       const buffer = Buffer.from(await imageFile.arrayBuffer());
       await fs.promises.writeFile(filePath, buffer);
-      imagePath = `/schoolImages/${safeFilename}`;
 
-      console.log("Image saved at:", imagePath);
+      // Keep the same imagePath for database reference
+      imagePath = `/schoolImages/${safeFilename}`;
+      console.log("Image saved temporarily at:", filePath);
     } else {
       console.log("No valid image file provided");
     }
